@@ -1,0 +1,384 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\fld}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dinf}{\operatorname{dist}_\infty}
+\hypersetup{pdftitle={A tail-deterministic binary field with independent separated half-spaces},pdfauthor={Zhouding Liu}}
+\title[A tail-deterministic binary field]{A tail-deterministic binary field with independent separated half-spaces}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G60. Secondary 60G10, 37A25, 60E15}
+\keywords{Stationary random field, lattice half-space dependence, tail determinism,
+finite alphabet, parity constraints, independence}
+\begin{document}
+\begin{abstract}
+For every $d\ge2$ we construct a strictly stationary field of fair
+bits on $\Z^d$. Removing any coordinate hyperplane leaves two
+independent half-spaces. Yet the observations outside any finite
+set determine the entire field. This answers a question of Robert
+Burton recorded by Bradley. The finite-dimensional laws are products
+of local parity constraints relative to independent fair bits.
+A constraint can be recognized from small patterns far from the
+bit it recovers. Along each deleted line, certain bits can be
+flipped without changing any pattern used to select the constraints.
+A counting argument ensures that every nonempty sum of constraints
+meeting the line uses at least one such bit.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $\F_A=\sigma(X_z:z\in A)$ for a random field on $\Z^d$.
+Bradley \cite{B94} constructed a strictly stationary real-valued
+field that is lattice-halfspace one-dependent and measurable
+with respect to its own tail. His preliminary nonstationary
+construction used two symbols. Robert Burton asked whether
+stationarity was possible with finitely many symbols, or even
+with just two \cite[Question~10, pp.~135--136]{B05}.
+
+\begin{theorem}\label{th:main}
+For every integer $d\ge2$ there is a strictly stationary field
+$(X_z)_{z\in\Z^d}$ with $\PP(X_z=0)=\PP(X_z=1)=1/2$ such that
+\begin{enumerate}
+\item for every $i\in\{1,\ldots,d\}$ and $k\in\Z$ the fields
+$\F_{\{z:z_i<k\}}$ and $\F_{\{z:z_i>k\}}$ are independent,
+\item modulo null sets,
+$\bigcap_{A\subset\Z^d,\ |A|<\infty}\F_{\Z^d\setminus A}
+=\F_{\Z^d}$.
+\end{enumerate}
+\end{theorem}
+
+The half-spaces here are perpendicular to the coordinate axes.
+We impose no independence assumption on arbitrary sets at distance
+two. Such an assumption would make the second assertion impossible.
+
+We work on $\Z^2$. The construction uses squares of many sizes.
+A sparse grid inside a square will allow a parity equation to
+recover a bit in a missing region. Two wide strips away from
+the grid will ensure exact independence across a missing row
+or column. We first explain why a local test for using a square
+can depend on the bits of the field itself.
+
+\section{A local cancellation rule}
+Let $\PP_0$ be the law of independent fair bits $X_z$ and let
+$\E_0$ denote its expectation. Put $w=(0,0,0,1)$ and mark a
+site $a$ if
+\begin{equation}\label{eq:pattern}
+              X_{a+(i,j)}=w_i+w_j\pmod2
+                    \qquad(0\le i,j\le3).
+\end{equation}
+Let $T$ be the set of marked sites. Each marked square has rows
+and columns equal to $0001$ or $1110$.
+
+Call a bit at $(x,y)$ free in the vertical direction if the four
+sites immediately above it belong to one column of a marked
+square and the four immediately below it to one column of
+another. Thus the lower left corners can be $(u,y+1)$ and
+$(v,y-4)$ with $u,v\in[x-3,x]$. Use the transposed definition
+horizontally. We will specify the two squares when testing
+freeness inside a given box.
+
+\begin{lemma}\label{lem:free}
+Flipping a free bit preserves the entire set $T$.
+\end{lemma}
+\begin{proof}
+In the vertical case, any proposed marked square through the bit
+overlaps one of the two certifying columns in two or three
+consecutive sites on the same vertical line. A suffix of length
+two or three of either word above is nonconstant, while a prefix
+of the same length of either word is constant. Thus the proposed
+square is impossible for either value of the bit. Transpose for
+the horizontal case.
+\end{proof}
+
+For a finite set $S$ let $\chi_S=(-1)^{\sum_{z\in S}X_z}$.
+Consider a countable collection of integer squares $Q$, each
+carrying a fixed set $S_Q\subset Q$ and an event $A_Q$ determined
+by the marks whose entire patterns lie inside $Q$. We call $Q$
+active when $A_Q$ occurs. Assume that finitely many squares are
+contained in each finite rectangle. We require the following
+property for every configuration.
+
+\medskip
+\noindent\emph{Line condition.}
+For each horizontal or vertical line of sites and each finite
+nonempty family of active squares meeting that line, the symmetric
+difference of their sets $S_Q$ contains a bit on the line free
+in its direction.
+\medskip
+
+\begin{lemma}\label{lem:law}
+Under the line condition the densities
+\begin{equation}\label{eq:density}
+       \prod_{Q\subset D}\big(1+\ind_{A_Q}\chi_{S_Q}\big)
+\end{equation}
+relative to fair bits in finite integer rectangles $D$ are
+consistent probability densities. Under the resulting law,
+separated coordinate half-spaces as in Theorem~\ref{th:main}
+are independent, the set $T$ has its original distribution,
+and almost surely every active square satisfies $\chi_{S_Q}=1$.
+If all squares have side greater than one, each bit is fair.
+Translation covariance of the collection and the rules gives
+strict stationarity.
+\end{lemma}
+\begin{proof}
+Expand the product against any bounded test function independent
+of the coordinates on a specified line, in the sense that the
+function ignores these coordinates. Every term involving at least
+one square meeting the line integrates to zero. In fact, where
+all selected squares are active, apply the line condition to
+the subfamily meeting the line and choose the first qualifying
+bit in a fixed order on the finite set of candidates. The choice
+uses only $T$ and the deterministic supports. By
+Lemma~\ref{lem:free} its flip is a measure-preserving involution
+on this event. It reverses the sign of the term and leaves the
+test unchanged. These expectations may be taken on the entire
+iid field. The argument also works if the test is any bounded
+function of $T$.
+
+For the constant test, take a line meeting a selected square in
+each nonempty term. This proves normalization since the factors
+are nonnegative. For the marginal on a smaller rectangle, a
+square not contained in it meets a coordinate line missing the
+smaller rectangle, so precisely the terms needed for consistency
+remain. The extension theorem gives the field. For a test of two
+separated halves, all terms using the intervening line vanish.
+The remaining product factors into functions of disjoint sets of
+iid bits, giving independence first on cylinders and then on
+the two fields. Tests of finitely many marks have unchanged
+expectation by the same cancellation. An active square with
+$\chi_{S_Q}=-1$ has zero density in any rectangle containing it.
+Countability and the one-site marginals give the remaining claims.
+\end{proof}
+
+\section{Choosing the supports}
+Let $j\ge J$, where $J$ is a sufficiently large fixed integer.
+Write
+\[
+ L_j=256^j,\qquad d_j=L_j/64,\qquad
+ s_j=\lceil\sqrt j\rceil,\qquad Q_j=[-L_j,L_j]^2\cap\Z^2.
+\]
+Use all translates $a+Q_j$. The support in such a square will
+be $a+S_j$. We will only activate centers at the same scale
+whose mutual sup distances exceed $d_j$. We now construct a
+test at the center of each square that makes this separation
+sufficient for the line condition.
+
+For $L=L_j$ let
+\[
+ I_j=[3L/4,7L/8]\cap\Z,\quad
+ H_j=\{(x,y)\in Q_j:x\in I_j\text{ or }y\in I_j\},\quad
+ G_j=[L/4,L/2]^2\cap(s_j\Z)^2.
+\]
+The support $S_j$ consists of $G_j$ and a subset of $H_j$.
+To choose the latter we proceed in order of increasing $j$,
+keeping the earlier supports fixed.
+
+For each vertical line $x=k$ through $Q_j$ test the sites
+$(k,y)$ with $y\in I_j\cap10\Z$. Use the certifying squares
+with lower left corners $(u,y+1),(u,y-4)$, where
+$u=\min(k,L-3)$. Both lie inside $Q_j$. Let $F_k$ be the set
+of the tested sites for which both marks occur. Along this line
+the tests under $\PP_0$ are independent and have probability
+$2^{-32}$ each. Use the same rule with coordinates exchanged for
+horizontal lines. Since each line has at least $L/100$ tests
+for large $L$, the binomial lower tail bound and a union bound
+show that, except on a set of probability at most $\exp(-cL)$,
+every line has at least $\delta L$ successes, for an absolute
+$\delta>0$ (for example $2^{-42}$).
+
+Here is the further test for the vertical line $x=k$, in coordinates
+relative to the center. Consider all finite lists of distinct
+pairs $(l,b)$ with $J\le l\le j$ and $b=(b_1,b_2)\in\Z^2$
+satisfying the following requirements.
+\begin{enumerate}
+\item The list includes $(j,0)$. At each level $l$ the centers
+have mutual sup distances greater than $d_l$.
+\item For every pair, $|b_1-k|\le L_l$ and $|b_2|\le2L$.
+For $l=j$ require also $b_2\ge0$.
+\end{enumerate}
+Here the order of a list is immaterial. For every such list require
+\begin{equation}\label{eq:test}
+     \left.\sum_{(l,b)}\ind_{b+S_l}\right|_{F_k}
+                    \ne0\qquad\text{over }\fld .
+\end{equation}
+For horizontal lines interchange the roles of the two coordinates
+in the restrictions on centers and in the definition of the
+tested sites, retaining the actual supports. A square passes if
+the lower bounds on successes and all tests \eqref{eq:test} hold.
+The pass event $D_j$ uses only the specified marks near the two
+strips. The other supports in the lists are deterministic templates.
+No knowledge of which neighboring squares are active is involved.
+
+\begin{lemma}\label{lem:choice}
+The supports $S_j$ can be chosen so that for each $j\ge J$,
+$\PP_0(D_j^c)\le\exp(-c' L_j)$, with $c'>0$ independent of $j$.
+For these choices any family of passing squares with the stated
+separation of centers at each scale satisfies the line condition.
+\end{lemma}
+\begin{proof}
+At level $l$ the allowable centers lie in a rectangle of width
+$2L_l+1$ and height $4L+1$. Partition it into boxes of at most
+$d_l$ sites in each direction. At most one center occupies each
+box. There are at most $C L/L_l$ boxes and at most $1+d_l^2$
+choices per box, counting absence. Thus the number of lists for
+one line is at most
+\[
+  2^{C L\sum_{l\ge J}(1+\log L_l)/L_l}
+                 \le 2^{\delta L/2}
+\]
+on taking $J$ sufficiently large.
+
+For the present scale only, sample independent fair inclusion bits
+on $H_j$, independently of $X$. Condition on a fixed mark pattern
+with enough successes and fix one list. On the vertical line expose
+all the inclusion bits except those at the successful sites of
+the central square. Expose these remaining bits in order of increasing
+$y$. In the sum at $(k,y)$ the central bit enters with coefficient
+one. A different translate at scale $j$ can use a bit from the
+same column of the template only if $b_1=0$, in which case
+$b_2>0$ and it uses a strictly earlier position. The smaller
+templates are fixed. Thus failure of \eqref{eq:test} specifies
+each remaining fair bit in turn. Its probability is $2^{-|F_k|}$.
+For a horizontal line expose in order of increasing $x$.
+A union bound over lists and lines and the earlier binomial
+estimate give the desired bound on the average probability of
+failure. Fix a deterministic choice attaining at most that average
+and continue to the next scale.
+
+For any nonempty finite family through a vertical line, choose
+the largest scale $j$ and, among those centers, one with least
+second coordinate. Translate it to zero. Discard squares that
+miss the tested segment on the line. The remaining centers satisfy
+the two listing rules, since a square of radius at most $L$
+meeting the segment has $|b_2|\le2L$. The passing test supplies
+the required free bit. The same argument with the least first
+coordinate applies to a horizontal line.
+\end{proof}
+
+\section{Activating the squares and recovering the bits}
+Let $e_1=(1,0)$. At scale $j$ call $a$ a candidate if
+\[
+         a-5e_1\notin T,\qquad
+         a+5i e_1\in T\quad(0\le i<j).
+\]
+Activate $a+Q_j$ if $a$ is a candidate, there is no other candidate
+at this scale within sup distance $d_j$ of $a$, and the translated
+test $D_j$ passes. All marks consulted lie with their full patterns
+in $a+Q_j$, since $d_j+5j+5<L_j$. By Lemmas~\ref{lem:choice}
+and~\ref{lem:law} the resulting field exists, is stationary, has
+fair bits and satisfies the required half-space independence.
+Write $\PP$ for its law.
+
+\begin{lemma}\label{lem:frequency}
+For a fixed center the activation probability is at least
+$c_0/L_j^2$ for an absolute $c_0>0$ and all sufficiently large $j$.
+\end{lemma}
+\begin{proof}
+These are events of the marks, so it suffices to compute under
+$\PP_0$. The candidate probability is
+\[
+           p_j=(1-2^{-16})\,2^{-16j}=(1-2^{-16})/L_j^2
+\]
+by independence of the disjoint patterns.
+Condition on candidacy at the origin. Centers at sup distance
+greater than $10j+10$ use independent tests of candidacy from the
+origin. Their total conditional probability of producing any
+competitor out to $d_j$ is at most $(2d_j+1)^2p_j<1/10$ for
+large $j$.
+
+For closer competitors first consider centers $(5r,0)$ with
+$1\le |r|\le j$. Two such starts, at zero and $(5r,0)$, are
+incompatible since the later start requires an absent mark inside
+the earlier run. For $|r|>j$ the tests are disjoint.
+For any other displacement, each of the $j$ required patterns
+of the competitor specifies at least four bits outside the
+$j$ required patterns at zero. If the vertical displacement is
+nonzero, use a fresh row. If it is zero, a horizontal displacement
+not divisible by five puts one column in the missing residue
+class modulo five. Those fresh bits are distinct across the
+competitor's patterns. Conditioning additionally on the absent
+mark costs at most the factor $(1-2^{-16})^{-1}$. The sum of
+these close competitor probabilities is therefore at most
+$Cj^2(p_j+2^{-4j})=o(1)$. Finally the unconditional probability
+of failure of the strip test is exponentially small in $L_j$,
+hence $o(p_j)$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix a site $z$. At scale $j$ the possible centers placing $z$
+on their inner grid are $z-G_j$. Their number is at least
+$cL_j^2/s_j^2$ for large $j$. By Lemma~\ref{lem:frequency},
+the expected number of active squares among them is at least
+$c'/j$. The actual number is bounded by an absolute constant,
+by the separation $d_j=L_j/64$. Consequently the event $B_j(z)$
+that at least one is active has probability at least $c''/j$.
+
+For every center in $z-G_j$ the marks deciding activation use only
+bits in
+\begin{equation}\label{eq:annulus}
+             L_j/8\le\|x-z\|_\infty\le 2L_j
+\end{equation}
+for all sufficiently large $j$. Indeed the center tests and the
+competitor tests lie within $d_j+5j+5$ of the center. The strip
+tests use only patterns with one coordinate at least $3L_j/4-4$
+relative to the center, while both coordinates of $z$ relative
+to the center lie between $L_j/4$ and $L_j/2$. The annuli in
+\eqref{eq:annulus} are disjoint as $j$ varies. Under $\PP_0$
+the events $B_j(z)$ are independent. Since the entire mark law
+is unchanged, they are independent under $\PP$ too. By
+Borel--Cantelli they occur infinitely often.
+
+Given a finite missing set containing $z$, take $j$ so large that
+the annulus misses the set, the two strips miss it for every
+eligible center, and $s_j$ exceeds its sup diameter. The outside
+bits determine $B_j(z)$ and the first active center in any fixed
+ordering when the event occurs. At such a center the grid contains
+$z$ and no other missing site. The parity equation therefore gives
+$X_z$ as the sum modulo two of known outside bits. Searching in
+increasing order of $j$ succeeds almost surely. Doing this for
+every $z$ and along increasing finite boxes proves the tail
+assertion, taking a limsup of the outside versions of each event
+to obtain a tail version.
+
+For $d>2$ use independent copies on the coordinate planes indexed
+by the last $d-2$ coordinates. Separation along one of the first
+two coordinates gives independence in every plane and hence for
+the product. In any other coordinate the two sides use disjoint
+planes. Recovery in a plane works outside any finite deletion
+in $\Z^d$. This proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{B94}
+R.~C. Bradley (1994).
+\href{https://doi.org/10.1090/S0002-9939-1994-1219721-3}{On regularity
+conditions for random fields}.
+\emph{Proc. Amer. Math. Soc.} \textbf{121}, 593--598.
+\bibitem{B05}
+R.~C. Bradley (2005).
+\href{https://doi.org/10.1214/154957805100000104}{Basic properties of
+strong mixing conditions. A survey and some open questions}.
+\emph{Probab. Surv.} \textbf{2}, 107--144.
+\end{thebibliography}
+\end{document}
