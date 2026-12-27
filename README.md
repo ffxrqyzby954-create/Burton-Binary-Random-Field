@@ -4,7 +4,7 @@
 
 [Paper](Binary_Random_Field.pdf) · [LaTeX source](Binary_Random_Field.tex) · [Finite checks](check_field.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## Robert Burton’s question
 
